@@ -1,6 +1,6 @@
-# ZeroTrue API — TypeScript / JavaScript Examples
+# ZeroTrue API - TypeScript / JavaScript Examples
 
-No SDK needed — the examples below use the built-in `fetch` API (Node 18+, browsers, Deno, Bun).
+No SDK needed - the examples below use the built-in `fetch` API (Node 18+, browsers, Deno, Bun).
 
 For a full-featured SDK with auto-retry and polling, see [`@zerotrue/sdk-node`](https://github.com/ZeroTrueLCC/sdk-node).
 

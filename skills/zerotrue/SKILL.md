@@ -15,9 +15,9 @@ ZeroTrue detects AI-generated content in text, images, video, and audio. The pub
 
 The API key is resolved in this order (stop at the first match):
 
-1. **Environment variable** `ZEROTRUE_API_KEY` — if set, use it directly.
-2. **Config file** `~/.zerotrue` — read the `api_key` value from the INI-style file.
-3. **Prompt the user** — if neither of the above exists, ask the user for their key, then save it to `~/.zerotrue` so they never need to enter it again.
+1. **Environment variable** `ZEROTRUE_API_KEY` - if set, use it directly.
+2. **Config file** `~/.zerotrue` - read the `api_key` value from the INI-style file.
+3. **Prompt the user** - if neither of the above exists, ask the user for their key, then save it to `~/.zerotrue` so they never need to enter it again.
 
 ### Config file format
 
@@ -117,7 +117,7 @@ async function getApiKey(): Promise<string> {
    - Have raw text? → `POST /api/v1/analyze/text`
    - Have a local file? → `POST /api/v1/analyze/file`
    - Have a URL to a media file? → `POST /api/v1/analyze/url`
-3. **All analyze endpoints are synchronous** — they wait for the result and return it in one call (up to 5 minutes timeout).
+3. **All analyze endpoints are synchronous** - they wait for the result and return it in one call (up to 5 minutes timeout).
 
 ## API Base URL
 
@@ -146,10 +146,10 @@ Interactive docs: `https://api.zerotrue.app/api/v1/docs`
 Resolve the key with the setup logic above, then pass it as:
 
 ```bash
-# POST — form field
+# POST - form field
 -F "api_key=$ZEROTRUE_API_KEY"
 
-# GET — query param
+# GET - query param
 ?api_key=$ZEROTRUE_API_KEY
 ```
 
@@ -159,14 +159,14 @@ The `Authorization: Bearer $ZEROTRUE_API_KEY` header is also accepted as an alte
 
 ## Analyze Text
 
-**`POST /api/v1/analyze/text`** — submit plain text for AI detection.
+**`POST /api/v1/analyze/text`** - submit plain text for AI detection.
 
 ### Parameters
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `text` | string | yes | — | Text to analyze (plain or Base64-encoded) |
-| `api_key` | string | yes | — | Your ZeroTrue API key |
+| `text` | string | yes | - | Text to analyze (plain or Base64-encoded) |
+| `api_key` | string | yes | - | Your ZeroTrue API key |
 | `is_deep_scan` | bool | no | `false` | Deeper analysis; consumes paid credits |
 | `is_private_scan` | bool | no | `true` | Keep result private; consumes paid credits |
 
@@ -183,7 +183,7 @@ curl -X POST https://api.zerotrue.app/api/v1/analyze/text \
 
 ## Analyze File
 
-**`POST /api/v1/analyze/file`** — upload a local file for AI detection.
+**`POST /api/v1/analyze/file`** - upload a local file for AI detection.
 
 Supported formats:
 - **Images**: `jpg`, `jpeg`, `png`, `gif`, `bmp`, `tiff`, `webp`
@@ -196,8 +196,8 @@ Supported formats:
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `file` | file | yes | — | File to upload (multipart) |
-| `api_key` | string | yes | — | Your ZeroTrue API key |
+| `file` | file | yes | - | File to upload (multipart) |
+| `api_key` | string | yes | - | Your ZeroTrue API key |
 | `is_deep_scan` | bool | no | `false` | Deeper analysis; consumes paid credits |
 | `is_private_scan` | bool | no | `true` | Keep result private; consumes paid credits |
 
@@ -214,14 +214,14 @@ curl -X POST https://api.zerotrue.app/api/v1/analyze/file \
 
 ## Analyze URL
 
-**`POST /api/v1/analyze/url`** — provide a direct URL to a media file; ZeroTrue downloads and analyzes it.
+**`POST /api/v1/analyze/url`** - provide a direct URL to a media file; ZeroTrue downloads and analyzes it.
 
 ### Parameters
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `url` | string | yes | — | Direct URL to the file (must include a valid extension) |
-| `api_key` | string | yes | — | Your ZeroTrue API key |
+| `url` | string | yes | - | Direct URL to the file (must include a valid extension) |
+| `api_key` | string | yes | - | Your ZeroTrue API key |
 | `is_deep_scan` | bool | no | `false` | Deeper analysis; consumes paid credits |
 | `is_private_scan` | bool | no | `true` | Keep result private; consumes paid credits |
 
@@ -238,7 +238,7 @@ curl -X POST https://api.zerotrue.app/api/v1/analyze/url \
 
 ## Get Result by ID
 
-**`GET /api/v1/result/{id}`** — retrieve a previously created analysis result.
+**`GET /api/v1/result/{id}`** - retrieve a previously created analysis result.
 
 Use the `id` field returned by any `/analyze/*` response.
 
@@ -252,7 +252,7 @@ curl "https://api.zerotrue.app/api/v1/result/246c6522-195d-45d3-af96-0f2360d2e0b
 
 ## Get API Info
 
-**`GET /api/v1/info`** — returns API metadata, version, and supported formats. No authentication required.
+**`GET /api/v1/info`** - returns API metadata, version, and supported formats. No authentication required.
 
 ```bash
 curl https://api.zerotrue.app/api/v1/info
@@ -306,7 +306,7 @@ Every successful analyze response has this shape:
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string (UUID) | Analysis identifier — save this to retrieve the result later |
+| `id` | string (UUID) | Analysis identifier - save this to retrieve the result later |
 | `status` | string | Always `"completed"` for synchronous calls |
 | `result.ai_probability` | float (0–1) | Probability the content is AI-generated |
 | `result.human_probability` | float (0–1) | Probability the content is human-created |
@@ -318,10 +318,10 @@ Every successful analyze response has this shape:
 
 ### Interpreting results
 
-- `result_type: "ai_generated"` — content is likely AI-generated
-- `result_type: "human_created"` — content is likely human-created
-- `ai_probability > 0.8` — strong AI signal
-- `ai_probability < 0.2` — strong human signal
+- `result_type: "ai_generated"` - content is likely AI-generated
+- `result_type: "human_created"` - content is likely human-created
+- `ai_probability > 0.8` - strong AI signal
+- `ai_probability < 0.2` - strong human signal
 - Values in between indicate uncertainty
 
 ---
@@ -343,11 +343,11 @@ All errors use the same shape:
 
 | HTTP code | Meaning | Fix |
 |---|---|---|
-| `400` | Bad request — unsupported file type, empty text, or insufficient credits | Check file format or top up credits |
+| `400` | Bad request - unsupported file type, empty text, or insufficient credits | Check file format or top up credits |
 | `401` | Missing or invalid API key | Check the `api_key` value |
 | `404` | Result not found | Check the `id` value |
 | `408` | Analysis timed out (> 5 min) | Retry; large video files may take longer |
-| `422` | Validation error — e.g. multiple files sent | Send only one file per request |
+| `422` | Validation error - e.g. multiple files sent | Send only one file per request |
 | `500` | Internal server error | Retry; if persistent, contact support |
 | `502` | Backend/upstream error | Retry |
 
@@ -358,8 +358,8 @@ All errors use the same shape:
 | Scan type | Credits used | Description |
 |---|---|---|
 | Standard public scan | Free credits | `is_private_scan=false`, `is_deep_scan=false` |
-| Private scan | Paid credits | `is_private_scan=true` — result not shared |
-| Deep scan | Paid credits | `is_deep_scan=true` — more thorough analysis |
+| Private scan | Paid credits | `is_private_scan=true` - result not shared |
+| Deep scan | Paid credits | `is_deep_scan=true` - more thorough analysis |
 
 Free credits reset monthly. Buy paid credits at [zerotrue.app](https://zerotrue.app).
 

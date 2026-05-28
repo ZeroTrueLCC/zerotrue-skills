@@ -1,4 +1,4 @@
-# ZeroTrue API — Python Examples
+# ZeroTrue API - Python Examples
 
 ```bash
 pip install requests

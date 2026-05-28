@@ -1,4 +1,4 @@
-# ZeroTrue API — curl / Shell Examples
+# ZeroTrue API - curl / Shell Examples
 
 Base URL: `https://api.zerotrue.app`
 
