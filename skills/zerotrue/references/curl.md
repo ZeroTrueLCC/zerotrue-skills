@@ -2,7 +2,23 @@
 
 Base URL: `https://api.zerotrue.app`
 
-Replace `zt_your_key` with your actual API key from [zerotrue.app](https://zerotrue.app).
+## Resolve API key (run once at the top of every script)
+
+```bash
+ZEROTRUE_API_KEY="${ZEROTRUE_API_KEY:-}"
+
+if [ -z "$ZEROTRUE_API_KEY" ] && [ -f "$HOME/.zerotrue" ]; then
+  ZEROTRUE_API_KEY=$(grep -E "^api_key\s*=" "$HOME/.zerotrue" | sed 's/.*=\s*//' | tr -d '[:space:]')
+fi
+
+if [ -z "$ZEROTRUE_API_KEY" ]; then
+  echo "Get your free key at https://zerotrue.app"
+  printf "Paste your API key (zt_...): "
+  read -r ZEROTRUE_API_KEY
+  printf "[settings]\napi_key = %s\n" "$ZEROTRUE_API_KEY" > "$HOME/.zerotrue"
+  echo "Saved to ~/.zerotrue"
+fi
+```
 
 ---
 

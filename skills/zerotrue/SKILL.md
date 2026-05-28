@@ -11,9 +11,108 @@ metadata:
 
 ZeroTrue detects AI-generated content in text, images, video, and audio. The public API is a REST API at `https://api.zerotrue.app`. All requests require an API key.
 
+## API Key Setup
+
+The API key is resolved in this order (stop at the first match):
+
+1. **Environment variable** `ZEROTRUE_API_KEY` — if set, use it directly.
+2. **Config file** `~/.zerotrue` — read the `api_key` value from the INI-style file.
+3. **Prompt the user** — if neither of the above exists, ask the user for their key, then save it to `~/.zerotrue` so they never need to enter it again.
+
+### Config file format
+
+```ini
+[settings]
+api_key = zt_your_key_here
+```
+
+### How to read the key (shell)
+
+```bash
+ZEROTRUE_API_KEY="${ZEROTRUE_API_KEY:-}"
+
+if [ -z "$ZEROTRUE_API_KEY" ] && [ -f "$HOME/.zerotrue" ]; then
+  ZEROTRUE_API_KEY=$(grep -E "^api_key\s*=" "$HOME/.zerotrue" | sed 's/.*=\s*//' | tr -d '[:space:]')
+fi
+
+if [ -z "$ZEROTRUE_API_KEY" ]; then
+  echo "ZeroTrue API key not found."
+  echo "Get your free key at https://zerotrue.app"
+  printf "Paste your API key (zt_...): "
+  read -r ZEROTRUE_API_KEY
+  mkdir -p "$(dirname "$HOME/.zerotrue")"
+  printf "[settings]\napi_key = %s\n" "$ZEROTRUE_API_KEY" > "$HOME/.zerotrue"
+  echo "Key saved to ~/.zerotrue"
+fi
+```
+
+### How to read the key (Python)
+
+```python
+import os
+import re
+from pathlib import Path
+
+def get_api_key() -> str:
+    key = os.environ.get("ZEROTRUE_API_KEY", "")
+    if not key:
+        cfg = Path.home() / ".zerotrue"
+        if cfg.exists():
+            for line in cfg.read_text().splitlines():
+                m = re.match(r"^\s*api_key\s*=\s*(.+)", line)
+                if m:
+                    key = m.group(1).strip()
+                    break
+    if not key:
+        print("ZeroTrue API key not found.")
+        print("Get your free key at https://zerotrue.app")
+        key = input("Paste your API key (zt_...): ").strip()
+        cfg = Path.home() / ".zerotrue"
+        cfg.write_text(f"[settings]\napi_key = {key}\n")
+        print("Key saved to ~/.zerotrue")
+    return key
+```
+
+### How to read the key (TypeScript / Node.js)
+
+```typescript
+import { readFileSync, writeFileSync, existsSync } from "fs";
+import { homedir } from "os";
+import { join } from "path";
+import * as readline from "readline/promises";
+
+async function getApiKey(): Promise<string> {
+  let key = process.env.ZEROTRUE_API_KEY ?? "";
+
+  if (!key) {
+    const cfgPath = join(homedir(), ".zerotrue");
+    if (existsSync(cfgPath)) {
+      const match = readFileSync(cfgPath, "utf8").match(/^\s*api_key\s*=\s*(.+)/m);
+      if (match) key = match[1].trim();
+    }
+  }
+
+  if (!key) {
+    console.log("ZeroTrue API key not found.");
+    console.log("Get your free key at https://zerotrue.app");
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    key = (await rl.question("Paste your API key (zt_...): ")).trim();
+    rl.close();
+    writeFileSync(join(homedir(), ".zerotrue"), `[settings]\napi_key = ${key}\n`);
+    console.log("Key saved to ~/.zerotrue");
+  }
+
+  return key;
+}
+```
+
+**Always resolve the key before making any API call.** Replace every `zt_your_key` placeholder in the examples below with the result of the key-resolution logic above.
+
+---
+
 ## Before You Start
 
-1. **Get an API key** at [zerotrue.app](https://zerotrue.app) — keys look like `zt_...`
+1. **Resolve your API key** using the logic above (one-time setup, saved to `~/.zerotrue`).
 2. **Choose the right endpoint** based on what you want to analyze:
    - Have raw text? → `POST /api/v1/analyze/text`
    - Have a local file? → `POST /api/v1/analyze/file`
@@ -44,17 +143,17 @@ Interactive docs: `https://api.zerotrue.app/api/v1/docs`
 
 ## Authentication
 
-Pass the API key as a form field `api_key` on `POST` requests, or as a query parameter on `GET` requests:
+Resolve the key with the setup logic above, then pass it as:
 
 ```bash
 # POST — form field
--F "api_key=zt_your_key"
+-F "api_key=$ZEROTRUE_API_KEY"
 
 # GET — query param
-?api_key=zt_your_key
+?api_key=$ZEROTRUE_API_KEY
 ```
 
-The `Authorization: Bearer zt_your_key` header is also accepted as an alternative.
+The `Authorization: Bearer $ZEROTRUE_API_KEY` header is also accepted as an alternative.
 
 ---
 
