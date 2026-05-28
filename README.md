@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://zerotrue.app/favicon.ico" width="64" height="64" alt="ZeroTrue" />
+<img src="https://avatars.githubusercontent.com/u/202646372?s=96&v=4" width="96" height="96" alt="ZeroTrue" />
 
 # ZeroTrue Skills
 
