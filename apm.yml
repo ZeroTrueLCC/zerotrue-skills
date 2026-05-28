@@ -1,0 +1,13 @@
+name: zerotrue-skills
+version: 1.0.0
+description: ZeroTrue AI Content Detection skills. Detect AI-generated text, images, videos, and audio using the ZeroTrue public API via direct HTTP calls — no SDK or MCP required.
+
+marketplace:
+  owner:
+    name: ZeroTrue
+    url: https://zerotrue.app
+  packages:
+    - name: zerotrue
+      description: Detect AI-generated content (text, images, video, audio) by calling the ZeroTrue public API directly. Works with curl, fetch, or any HTTP client.
+      source: ./skills/zerotrue
+      homepage: https://github.com/ZeroTrueLCC/zerotrue-skills
